@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Базовые знания по программированию</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #6d28d9);
+            color: #f1f5f9;
+        }
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+        }
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        /* Мобильное меню */
+        .burger {
+            width: 35px;
+            height: 25px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .burger div {
+            height: 4px;
+            background: white;
+            border-radius: 3px;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+        .mobile-menu a {
+            color: white;
+            margin: 10px 0;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+        }
+        pre {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            color: #cbd5e1;
+        }
+        .btn {
+            display: inline-block;
+            background: #6366f1;
+            padding: 12px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        /* Улучшенная мобильная адаптация */
+        @media(max-width: 900px) {
+            nav { display: none; }
+            .burger { display: flex; }
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 26px; }
+            h2 { font-size: 22px; }
+            p { font-size: 16px; }
+            .card { padding: 15px; }
+            .btn { width: 100%; text-align: center; }
+        }
+
+        @media(max-width: 500px) {
+            body { font-size: 16px; }
+            header { padding: 15px; }
+            .container { padding: 15px; }
+            .card { padding: 12px; }
+            pre { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Базовое программирование</h1>
+
+        <!-- Навигация -->
+        <nav>
+            <a href="#about">О нас</a>
+            <a href="#roadmap">План</a>
+            <a href="#examples">Примеры</a>
+            <a href="#motivation">Мотивация</a>
+        </nav>
+
+        <!-- Бургер -->
+        <div class="burger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" onclick="toggleMenu()">О нас</a>
+            <a href="#roadmap" onclick="toggleMenu()">План</a>
+            <a href="#examples" onclick="toggleMenu()">Примеры</a>
+            <a href="#motivation" onclick="toggleMenu()">Мотивация</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div>
+                <h2>Начни программировать 🎓</h2>
+                <p>Простой старт: HTML, CSS, JavaScript. Всё самое главное — в одном месте.</p>
+                <a class="btn" href="#roadmap">План обучения</a>
+            </div>
+
+            <div class="card">
+                <pre>// Пример кода
+function greet(name) {
+    console.log("Привет, " + name);
+}
+
+greet("Студент");</pre>
+            </div>
+        </section>
+
+        <section id="about" style="margin-top:50px;">
+            <h2>Что нужно знать сначала</h2>
+            <div class="card">
+                <p><b>HTML</b> — структура страницы<br>
+                <b>CSS</b> — внешний вид<br>
+                <b>JavaScript</b> — логика</p>
+            </div>
+        </section>
+
+        <section id="roadmap" style="margin-top:50px;">
+            <h2>План обучения</h2>
+            <div class="card">
+                <ol>
+                    <li>Основы HTML и верстки</li>
+                    <li>CSS — адаптивность, Flex, Grid</li>
+                    <li>JavaScript: основы, DOM, функции</li>
+                    <li>Мини-проект в портфолио</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="examples" style="margin-top:50px;">
+            <h2>Примеры кода</h2>
+            <div class="card">
+                <pre>// Счётчик
+let count = 0;
+function plus() {
+    count++;
+    console.log(count);
+}</pre>
+            </div>
+        </section>
+
+        <section id="motivation" style="margin-top:50px;" class="card">
+            <h2>Пожелание новичкам ✨</h2>
+            <p>Ты движешься вперёд — и это главное. Ошибки — часть прогресса. Учись, пробуй, создавай. Всё получится!</p>
+            <p style="margin-top:15px; font-weight:bold;">Удачи тебе! 💜</p>
+        </section>
+    </div>
+
+    <footer>
+        © 2025 — Данный сайт был создан ученицей группы А154/1 💜Казанбиева Субайбат💜
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
